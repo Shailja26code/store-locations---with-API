@@ -1,0 +1,40 @@
+.footer-container {
+  background-color: black;
+  padding: 20px 0;
+}
+
+.footer-divider {
+  border-top: 1px solid white;
+  margin-bottom: 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between; /* Push items to the edges */
+  align-items: center;
+  color: white;
+  padding: 0 20px; /* Optional padding for spacing within footer */
+}
+
+.footer-content h3 {
+  margin: 0;
+  font-size: 14px;
+  text-align: left;
+  color: white;
+}
+
+.footer-content .social-icons {
+  display: flex;
+  gap: 15px; /* Control spacing between icons */
+}
+
+.footer-content a {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-content a:hover {
+  color: #1e90ff;
+}
