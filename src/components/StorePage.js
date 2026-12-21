@@ -86,6 +86,7 @@ const StorePage = () => {
             >
               <h4>{nearbyStore.name}</h4>
               <p>{nearbyStore.address}</p>
+              <p>Distance: {nearbyStore.distance.toFixed(2)} km</p>
               <img
                 src={nearbyStore.image}
                 alt={nearbyStore.name}

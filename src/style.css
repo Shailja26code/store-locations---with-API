@@ -175,3 +175,98 @@
 .store-details h3 {
   margin: 10px 0;
 }
+
+
+
+/* Global responsive settings */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.app-container,
+.content-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Responsive locations overlay */
+.locations-overlay {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.overlay-content {
+  width: calc(100% - 40px);
+  max-width: 800px;
+}
+
+/* Responsive store cards */
+.store-list {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.store-card {
+  max-width: 100%;
+}
+
+.store-card img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Responsive search */
+.store-search {
+  max-width: 100%;
+}
+
+/* Mobile screen adjustments */
+@media screen and (max-width: 768px) {
+  .overlay-right {
+    width: 100%;
+    max-width: 100%;
+    right: 0;
+  }
+
+  .overlay-content {
+    width: calc(100% - 20px);
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  .store-list {
+    max-height: none;
+    overflow-y: visible;
+    justify-content: center;
+  }
+
+  .store-card {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    min-height: 260px;
+    margin: 10px auto;
+  }
+
+  .store-card img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+  }
+
+  .find-near-me-btn {
+    width: 100%;
+  }
+}

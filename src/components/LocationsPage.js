@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import storeData from '../stores.json';
+
 
 // Function to calculate distance between two lat/long points using the Haversine formula
 export const getDistanceFromLatLonInKm = (lat1, lon1, lat2, lon2) => {
@@ -20,12 +20,33 @@ const deg2rad = (deg) => deg * (Math.PI / 180);
 
 const LocationsPage = ({ onClose }) => {
   const [stores, setStores] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setStores(storeData.stores);
-  }, []);
+ useEffect(() => {
+  const fetchStores = async () => {
+    try {
+      
+      const response = await fetch('http://localhost:5000/stores');
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch stores');
+      }
+
+      const data = await response.json();
+      setLoading(false);
+      setStores(data);
+    } catch (err) {
+  console.error('Error fetching stores:', err);
+  setError('Unable to load stores. Please try again.');
+  setLoading(false);
+}
+  };
+
+  fetchStores();
+}, []);
 
   const filteredStores = stores.filter((store) =>
     store.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -47,8 +68,13 @@ const LocationsPage = ({ onClose }) => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <div className="store-list">
-          {filteredStores.map((store) => (
+   <div className="store-list">
+  {loading ? (
+    <p>Loading stores...</p>
+  ) : error ? (
+    <p>{error}</p>
+  ) : (
+    filteredStores.map((store) => ( 
             <div
               key={store.id}
               className="store-card"
@@ -62,7 +88,8 @@ const LocationsPage = ({ onClose }) => {
                 </a>
               </div>
             </div>
-          ))}
+           ))
+  )}
         </div>
       </div>
     </div>
