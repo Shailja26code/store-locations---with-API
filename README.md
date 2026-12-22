@@ -1,70 +1,214 @@
-# Getting Started with Create React App
+# Store Locations Finder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React web application that allows users to explore store locations, search for stores, view store details, and find nearby locations based on geographical coordinates.
 
-## Available Scripts
+## Live Demo
 
-In the project directory, you can run:
+- **Website:** https://store-locations-website.vercel.app/
+- **API:** https://store-locations-api.onrender.com/stores
+- **GitHub Repository:** https://github.com/Shailja26code/store-locations---with-API
 
-### `npm start`
+## Project Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Display a list of six store locations.
+- Open a locations popup using the Locations button.
+- Search and filter stores by name.
+- View individual store details.
+- Display nearby stores based on geographical distance.
+- Calculate distances between stores using latitude and longitude.
+- Display store information such as name, address, and images.
+- Responsive layout for different screen sizes.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
 
-### `npm test`
+**Frontend**
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Backend / API**
+- JSON Server
+- REST API
+- JSON (`db.json`)
 
-### `npm run build`
+**Tools and Deployment**
+- Visual Studio Code
+- Git and GitHub
+- Render (API hosting)
+- Vercel (frontend hosting)
+- npm
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How the REST API Works
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+I used JSON Server to create a local REST API using the `db.json` file.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The `db.json` file contains store information, including:
+- Store ID
+- Store name
+- Address
+- Image
+- Store page
+- Map link
+- Latitude and longitude
 
-### `npm run eject`
+JSON Server reads this file and makes the data available through REST API endpoints.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Main API endpoint:**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`GET /stores`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Example:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`http://localhost:5000/stores`
 
-## Learn More
+This endpoint returns the list of all stores in JSON format.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## How API Integration Was Done in React
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+I integrated the REST API with the React application using JavaScript's `fetch()` method.
 
-### Code Splitting
+The basic process is:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. The React component loads.
+2. The `useEffect()` Hook runs.
+3. The application sends a GET request to the API using `fetch()`.
+4. The API returns store information in JSON format.
+5. The response is converted into JavaScript data using `response.json()`.
+6. The `useState()` Hook stores the returned data.
+7. React updates the page and displays the store information.
 
-### Analyzing the Bundle Size
+Example of the API request:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```javascript
+useEffect(() => {
+  const fetchStores = async () => {
+    try {
+      const response = await fetch(
+        'https://store-locations-api.onrender.com/stores',
+        { cache: 'no-store' }
+      );
 
-### Making a Progressive Web App
+      if (!response.ok) {
+        throw new Error('Failed to fetch stores');
+      }
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+      const data = await response.json();
+      setStores(data);
+    } catch (error) {
+      console.error('Error fetching stores:', error);
+    }
+  };
 
-### Advanced Configuration
+  fetchStores();
+}, []);
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The API URL used in the deployed application is hosted on Render.
 
-### Deployment
+## Finding Nearby Stores
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The application uses store latitude and longitude values to calculate geographical distances.
 
-### `npm run build` fails to minify
+I used the Haversine formula to calculate the distance between two geographical coordinates.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The application:
+1. Gets the selected store's coordinates.
+2. Calculates the distance to other stores.
+3. Sorts the stores by distance.
+4. Displays the three nearest stores.
+
+Distances are displayed in kilometres.
+
+## Project Architecture
+
+The application has two separately deployed parts:
+
+**1. React Frontend**
+- Displays the user interface.
+- Handles navigation and user interactions.
+- Fetches store information from the API.
+- Displays store details and nearby locations.
+
+**2. JSON Server API**
+- Uses `db.json` as its data source.
+- Provides store information through REST API endpoints.
+- Runs locally during development and is hosted on Render for the live application.
+
+## How to Run the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Shailja26code/store-locations---with-API.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd store-locations---with-API
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the API server
+
+Open a terminal and run:
+
+```bash
+npm run server
+```
+
+The API will be available at:
+
+`http://localhost:5000/stores`
+
+### 5. Start the React application
+
+Open a second terminal in the project folder and run:
+
+```bash
+npm start
+```
+
+The React application will open at:
+
+`http://localhost:3000`
+
+Keep both terminals running while using the application locally.
+
+### 6. Create a production build
+
+```bash
+npm run build
+```
+
+## Deployment
+
+- **Frontend:** Deployed on Vercel.
+- **REST API:** Deployed on Render.
+- The React frontend communicates with the hosted API to retrieve store information.
+
+## What I Learned
+
+Through this project, I practised:
+
+- Building reusable React components.
+- Managing application data with `useState`.
+- Fetching API data with `fetch()` and `useEffect`.
+- Working with REST API endpoints and JSON responses.
+- Handling asynchronous operations and API errors.
+- Using React Router for page navigation.
+- Filtering and displaying data.
+- Calculating distances using geographical coordinates.
+- Managing source code with Git and GitHub.
+- Deploying a frontend and API as separate services.
+
+---
+
+**Developer:** Shailja Mishra
