@@ -28,19 +28,23 @@ const LocationsPage = ({ onClose }) => {
  useEffect(() => {
   const fetchStores = async () => {
     try {
-      
-      const response = await fetch('http://localhost:5000/stores');
+  const response = await fetch(
+    'https://store-locations-api.onrender.com/stores',
+    { cache: 'no-store' }
+  );
 
-      if (!response.ok) {
-        throw new Error('Failed to fetch stores');
-      }
+  if (!response.ok) {
+    throw new Error('Failed to fetch stores');
+  }
 
-      const data = await response.json();
-      setLoading(false);
-      setStores(data);
-    } catch (err) {
+  const data = await response.json();
+  setStores(data);
+
+} catch (err) {
   console.error('Error fetching stores:', err);
   setError('Unable to load stores. Please try again.');
+
+} finally {
   setLoading(false);
 }
   };

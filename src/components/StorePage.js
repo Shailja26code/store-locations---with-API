@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getDistanceFromLatLonInKm } from './LocationsPage';
-import storeData from '../stores.json';
+
 
 const StorePage = () => {
   const { storeName } = useParams();
@@ -9,30 +9,45 @@ const StorePage = () => {
   const [nearbyStores, setNearbyStores] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const data = storeData.stores;
-    const selectedStore = data.find((s) => s.name === storeName);
-    setStore(selectedStore);
+useEffect(() => {
+  const fetchStore = async () => {
+    try {
+      const response = await fetch(
+        'https://store-locations-api.onrender.com/stores'
+      );
+      if (!response.ok) throw new Error('Failed to load stores');
 
-    if (selectedStore) {
-      const storesWithDistance = data
-        .filter((s) => s.name !== selectedStore.name)
-        .map((s) => ({
-          ...s,
-          distance: getDistanceFromLatLonInKm(
-            selectedStore.latitude,
-            selectedStore.longitude,
-            s.latitude,
-            s.longitude
-          ),
-        }))
-        .sort((a, b) => a.distance - b.distance);
+      const data = await response.json();
+      const selectedStore = data.find((s) => s.name === storeName);
+      setStore(selectedStore || null);
 
-      setNearbyStores(storesWithDistance.slice(0, 3));
-    } else {
+      if (selectedStore) {
+        const storesWithDistance = data
+          .filter((s) => s.name !== selectedStore.name)
+          .map((s) => ({
+            ...s,
+            distance: getDistanceFromLatLonInKm(
+              selectedStore.latitude,
+              selectedStore.longitude,
+              s.latitude,
+              s.longitude
+            ),
+          }))
+          .sort((a, b) => a.distance - b.distance);
+
+        setNearbyStores(storesWithDistance.slice(0, 3));
+      } else {
+        setNearbyStores([]);
+      }
+    } catch (error) {
+      console.error('Error fetching store data:', error);
+      setStore(null);
       setNearbyStores([]);
     }
-  }, [storeName]);
+  };
+
+  fetchStore();
+}, [storeName]);
 
   const handleStoreClick = (storeName) => {
     navigate(`/store/${storeName}`);
