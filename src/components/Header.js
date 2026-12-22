@@ -2,17 +2,43 @@ import React from 'react';
 
 const Header = ({ onLocationsClick }) => {
   return (
-    <header style={{ display: 'flex', justifyContent: 'space-between', padding: '1rem' }}>
-      <div>
-        <img src=".\assets\image\Logo.png" alt="Company Logo" style={{ width: '100px' }} />
-      </div>
+    <header style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '1rem',
+      width: '100%',
+      boxSizing: 'border-box',
+      flexWrap: 'wrap',
+      gap: '10px'
+    }}>
+      <img
+        src="/assets/image/Logo.png"
+        alt="Store Locations Finder"
+        style={{ width: '220px', maxWidth: '100%', height: 'auto' }}
+      />
+
       <nav>
-        <ul style={{ display: 'flex', listStyleType: 'none' }}>
-          <li style={{ marginRight: '1rem' }}><a href="/">Home</a></li>
-          <li style={{ marginRight: '1rem' }}><a href="/products">Products</a></li>
-        </ul>
+        <a href="/">Home</a>
       </nav>
-      <button onClick={onLocationsClick}>Locations</button>
+
+      <button
+  onClick={onLocationsClick}
+  style={{
+    backgroundColor: '#003366',
+    color: 'white',
+    padding: '12px 24px',
+    border: 'none',
+    borderRadius: '6px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    position: 'relative',
+    zIndex: 10
+  }}
+>
+  Locations
+</button>
     </header>
   );
 };
