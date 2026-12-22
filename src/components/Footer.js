@@ -6,22 +6,11 @@ const Footer = () => {
     <div className="footer-container">
       <hr className="footer-divider" />
       <div className="footer-content">
-        <h3>Developed by - Shailja Mishra</h3>
+        <h3>Developed by Shailja Mishra</h3>
+        <p>Store Locations Finder</p>
         <div className="social-icons">
-          <a href="https://www.instagram.com/pinmeto/" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-instagram"></i>
-          </a>
-          <a href="https://x.com/i/flow/login?redirect_after_login=%2Fpinmeto" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-twitter"></i>
-          </a>
-          <a href="https://www.linkedin.com/company/pinmeto" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-linkedin"></i>
-          </a>
-          <a href="https://www.facebook.com/pinmeto/" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-facebook"></i>
-          </a>
-          <a href="mailto:info@pinmeto.com">
-            <i className="fas fa-envelope"></i>
+          <a href="https://github.com/Shailja26code" target="_blank" rel="noopener noreferrer">
+            <i className="fab fa-github"></i>
           </a>
         </div>
       </div>

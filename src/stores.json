@@ -2,7 +2,7 @@
   "stores": [
     {
       "id": 1,
-      "name": "Malmö, Sweden | Headquarters",
+      "name": "Malmö, Sweden",
       "address": "Adelgatan 9 211 22",
       "image": "/assets/image/Malmo.png",
       "storePage": "/store/Malmo",
@@ -23,7 +23,7 @@
     {
       "id": 3,
       "name": "Helsinki, Finland",
-      "address": "PinMeTo, Firdonkatu 2, 00520 Helsinki",
+      "address": "Firdonkatu 2, 00520 Helsinki",
       "image": "/assets/image/Helsinki.png",
       "storePage": "/store/Helsinki",
       "mapLink": "https://www.google.com/maps/place/Firdonkatu+2,+00520+Helsinki",

@@ -1,6 +1,6 @@
 const storeData = [
     {
-        name: 'Malmo, Sweden | Headquarters',
+       "name": "Malmö, Sweden",
         address: 'Adelgatan 9 211 22',
         image: '/assets/image/malmo.png',
         storePage: '/store/malmo',
@@ -19,7 +19,7 @@ const storeData = [
       },
       {
         name: 'Helsinki, Finland',
-        address: 'PinMeTo, Firdonkatu 2, 00520 Helsinki',
+       "address": "Firdonkatu 2, 00520 Helsinki",
         image: '/assets/image/Helsinki.png',
         storePage: '/store/Helsinki',
         mapLink: 'https://www.google.com/maps/place/Firdonkatu+2,+00520+Helsinki',
